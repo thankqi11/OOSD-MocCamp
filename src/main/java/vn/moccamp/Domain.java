@@ -14,6 +14,7 @@ abstract class Gear extends Product {
     boolean active;
     @Column(length=1500) String description;
 
+    @SuppressWarnings("deprecation") // Constructor rỗng bắt buộc cho JPA
     protected Gear() {}
     Gear(String sku, String kind, String name, long price) {
         super(name, Money.of(price, "VND"));
