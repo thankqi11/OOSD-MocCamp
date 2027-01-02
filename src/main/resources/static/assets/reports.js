@@ -47,12 +47,13 @@ function workbook(data){
   return typeof v==='number'?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t>${h(v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')}</t></is></c>`
  }).join('')+'</row>').join('');
  const relation=(type,target)=>`<Relationships xmlns="${rels}"><Relationship Id="rId1" Type="${office}/${type}" Target="${target}"/></Relationships>`;
+ const maxCols=Math.max(1,...data.map(r=>r.length));
  const files={
  '[Content_Types].xml':`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`,
  '_rels/.rels':relation('officeDocument','xl/workbook.xml'),
  'xl/workbook.xml':`<workbook xmlns="${sheet}" xmlns:r="${office}"><sheets><sheet name="Báo cáo" sheetId="1" r:id="rId1"/></sheets></workbook>`,
  'xl/_rels/workbook.xml.rels':relation('worksheet','worksheets/sheet1.xml'),
- 'xl/worksheets/sheet1.xml':`<worksheet xmlns="${sheet}"><cols><col min="1" max="5" width="26" customWidth="1"/></cols><sheetData>${rowXml}</sheetData></worksheet>`
+ 'xl/worksheets/sheet1.xml':`<worksheet xmlns="${sheet}"><cols><col min="1" max="${maxCols}" width="26" customWidth="1"/></cols><sheetData>${rowXml}</sheetData></worksheet>`
  };
  const enc=new TextEncoder(),chunks=[],directory=[];
  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[...u16(n),...u16(n>>>16)];
