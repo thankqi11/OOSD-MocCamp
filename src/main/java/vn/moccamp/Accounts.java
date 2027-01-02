@@ -101,9 +101,10 @@ class Accounts {
         var u=users.findByUsername(p.email).orElseThrow();
         users.save(u.setFirstname(p.name));
         if(!str(i.password).isEmpty()){
+            var pwd=password(i.password);
             p.revoke();
+            users.changePassword(u,pwd);
             session().setAttribute(LOGIN,p.stamp());
-            users.changePassword(u,password(i.password));
             audit(p.email,"Đổi mật khẩu");
         }
         return p;
