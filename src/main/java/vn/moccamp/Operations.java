@@ -24,6 +24,7 @@ class Operations {
     private final JdbcTemplate jdbc;
     private final ObjectProvider<JavaMailSender> sender;
     private final ObjectMapper json;
+    private final HttpClient http=HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(8)).build();
     @Value("${spring.mail.host}") String host;
     @Value("${spring.mail.username}") String from;
     @Value("${store.sms-url}") String smsUrl;
@@ -60,7 +61,7 @@ class Operations {
                     var req=HttpRequest.newBuilder(URI.create(smsUrl)).timeout(java.time.Duration.ofSeconds(8))
                         .header("Content-Type","application/json").header("Authorization","Bearer "+smsToken)
                         .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(Map.of("to",n.destination,"message",n.body)))).build();
-                    var reply=HttpClient.newHttpClient().send(req,HttpResponse.BodyHandlers.discarding());
+                    var reply=http.send(req,HttpResponse.BodyHandlers.discarding());
                     if(reply.statusCode()/100!=2)throw new java.io.IOException("SMS");
                 }
                 n.state="SENT";
