@@ -94,7 +94,7 @@ async function render(){
   header();window.scrollTo(0,0);
   root.className='wrap';
   try{
-    if(!me&&['orders','checkout','desk','pos'].includes(route)){
+    if(!me&&['orders','checkout','desk',...(typeof navLabels==='object'?Object.keys(navLabels):[])].includes(route)){
       afterLogin=route;
       root.innerHTML=empty('Đăng nhập để tiếp tục','lock-keyhole',button('Đăng nhập','login'));
       actions.login();return;
