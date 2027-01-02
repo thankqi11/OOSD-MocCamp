@@ -222,7 +222,7 @@ class Sales {
                         if(s.confirmed==null)s.confirmed=ClockVN.now();
                         s.shipped=ClockVN.now();s.status="SHIPPING";ops.notify(s,"Đang giao hàng");
                     }
-                    case "finish" -> {check("SHIPPING".equals(s.status),"Đơn chưa được giao.");finish(s,order(s));}
+                    case "finish" -> {check("SHIPPING".equals(s.status),"Đơn chưa được giao.");finish(s,order(s));ops.notify(s,"Đã hoàn tất giao hàng");}
                     case "refund" -> {
                         check("DUE".equals(s.refund),"Không có khoản phải hoàn.");
                         s.refunded=ClockVN.now();s.refund="REFUNDED";ops.notify(s,"Đã xác nhận hoàn tiền");
