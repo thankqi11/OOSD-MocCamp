@@ -37,7 +37,7 @@ function popup(body,wide=false){
   modal.className=wide?'wide':'';modal.innerHTML=ib('Đóng','close','x','','close')+body;
   if(!modal.open)modal.showModal();modal.scrollTop=0;paint();
 }
-modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left||e.target===modal&&e.clientX>modal.getBoundingClientRect().right)modal.close()});
+modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()});
 actions.close=()=>modal.close();
 function fail(e,f){
   const out=f?.querySelector('.error')||modal.querySelector('.error');
