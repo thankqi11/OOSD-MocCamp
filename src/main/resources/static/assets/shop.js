@@ -135,7 +135,9 @@ function summary(){
   return `<div class="row spread sum"><b>Tổng tiền</b><strong class="price">${money(total())}</strong></div>`
 }
 function update(sku,n){
-  if(n>bySku(sku).stock&&n>bag[sku])throw Error('Số lượng vượt quá tồn kho.');
+  const item=bySku(sku);
+  if(n>0&&(!item||!item.active))throw Error('Sản phẩm không còn khả dụng.');
+  if(item&&n>item.stock&&n>bag[sku])throw Error('Số lượng vượt quá tồn kho.');
   if(n<=0)delete bag[sku];else bag[sku]=n;
   saveCart();
   if($('#posRows')){updatePOS();return}
